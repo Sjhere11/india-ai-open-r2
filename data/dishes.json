@@ -1,0 +1,85 @@
+[
+ {
+  "id": "d1",
+  "restaurant_id": "r1",
+  "name": "Paneer Tikka",
+  "price": 260,
+  "veg": true,
+  "jain": false,
+  "spice_level": "hot",
+  "allergens": [
+   "dairy"
+  ],
+  "prep_time": 15
+ },
+ {
+  "id": "d2",
+  "restaurant_id": "r1",
+  "name": "Veg Kolhapuri",
+  "price": 240,
+  "veg": true,
+  "jain": false,
+  "spice_level": "hot",
+  "allergens": [],
+  "prep_time": 15
+ },
+ {
+  "id": "d3",
+  "restaurant_id": "r1",
+  "name": "Peanut Masala",
+  "price": 180,
+  "veg": true,
+  "jain": false,
+  "spice_level": "hot",
+  "allergens": [
+   "peanut"
+  ],
+  "prep_time": 15
+ },
+ {
+  "id": "d4",
+  "restaurant_id": "r1",
+  "name": "Chicken Curry",
+  "price": 290,
+  "veg": false,
+  "jain": false,
+  "spice_level": "medium",
+  "allergens": [],
+  "prep_time": 15
+ },
+ {
+  "id": "d5",
+  "restaurant_id": "r2",
+  "name": "Jain Dal Dhokli",
+  "price": 190,
+  "veg": true,
+  "jain": true,
+  "spice_level": "mild",
+  "allergens": [
+   "gluten"
+  ],
+  "prep_time": 15
+ },
+ {
+  "id": "d6",
+  "restaurant_id": "r2",
+  "name": "Jain Veg Pulao",
+  "price": 220,
+  "veg": true,
+  "jain": true,
+  "spice_level": "medium",
+  "allergens": [],
+  "prep_time": 15
+ },
+ {
+  "id": "d7",
+  "restaurant_id": "r3",
+  "name": "Grilled Corn",
+  "price": 150,
+  "veg": true,
+  "jain": false,
+  "spice_level": "mild",
+  "allergens": [],
+  "prep_time": 15
+ }
+]

@@ -1,21 +1,32 @@
-# Store support agent that knows when to stop
+# Twiggy Genie
 
-A demo support bot for a made-up store. It answers from `kb.md`, following `SKILL.md`, and otherwise hands the chat to a human and closes it.
+Order food through an MCP server or Genie, the web chat. Both use the same eight tools.
 
-## How it decides
-1. Fraud, complaints, account-specific or rule-tampering messages: hand off without calling the model.
-2. Otherwise the model answers only from the help file, or says it can't: hand off.
-3. Model unreachable: quote the help section if exactly one topic matches, and say so on screen. Else hand off.
-
-## Run
+## Setup
     pip install -r requirements.txt
-    streamlit run app.py
-    python test_agent.py
+    cp .env.example .env   # then export the values
+    uvicorn main:app --reload
+    python test_app.py     # needs: pip install fastapi httpx
 
-Secrets: `GROQ_API_KEY` or `GEMINI_API_KEY`; `MODEL` is optional.
+## Test login
+`demo` / `demo1234` (vegetarian, peanut allergy, Hyderabad)
 
-## Limits
-- The whole help file is sent on every question, so it suits small files only.
-- Keyword rules can miss rephrased requests.
-- The handoff is shown on screen; no ticket is created.
-- `test_agent.py` covers handoffs and the fallback, not model answer quality.
+## MCP
+Endpoint `/mcp` (Streamable HTTP), bearer token per user. Get a test token:
+
+    curl -X POST https://YOUR-APP/api/eval/token -H "Content-Type: application/json" \
+      -d '{"diet":"veg","allergens":["peanut"],"city":"Hyderabad","budget":500}'
+
+## Feature status
+| Feature | Status |
+| --- | --- |
+| Auth and profile | Done (basic) |
+| Search, menus, cart, order lifecycle | Done. Simulator moves one step a minute |
+| Eight MCP tools, confirmation id enforced | Done; not yet tried in Claude Desktop, Cursor or Inspector |
+| Genie chat, tool trace, cart panel | Done. Replies are not token-streamed |
+| Guardrails in code | Done |
+| Evals on the 40 intents | **Not done** |
+| Provided dataset | **Not loaded.** `data/` holds a few made-up sample rows |
+
+## AI usage log
+The code was written with Claude (Anthropic) on 27 Dec 2026, under deadline. Checked by `test_app.py`: auth on `/mcp`, tool count, allergen and diet blocks, invented and stale confirmation ids, cancellation.

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "r1",
+  "name": "Sample Spice House",
+  "city": "Hyderabad",
+  "cuisine": "North Indian",
+  "rating": 4.4,
+  "lat": 17.437,
+  "lon": 78.448,
+  "is_open": true
+ },
+ {
+  "id": "r2",
+  "name": "Sample Jain Kitchen",
+  "city": "Hyderabad",
+  "cuisine": "Gujarati",
+  "rating": 4.2,
+  "lat": 17.44,
+  "lon": 78.45,
+  "is_open": true
+ },
+ {
+  "id": "r3",
+  "name": "Sample Night Grill",
+  "city": "Hyderabad",
+  "cuisine": "Grill",
+  "rating": 4.0,
+  "lat": 17.43,
+  "lon": 78.44,
+  "is_open": false
+ }
+]
