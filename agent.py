@@ -87,7 +87,10 @@ def reply(question, key="", model=None):
             return out["answer"], None, None
         return HANDOFF, "the help docs don't cover this", None
     except (requests.RequestException, RuntimeError, ValueError, KeyError) as error:
-        note = f"Model unavailable ({error})"
+        detail = type(error).__name__ if isinstance(error, requests.RequestException) else str(error)
+        if key:  # never let the key reach the screen
+            detail = detail.replace(key, "[key hidden]")
+        note = f"Model unavailable ({detail})"
         answer = from_help_docs(question)
         if answer:
             return answer, None, note + ". Answer quoted from the help docs."
